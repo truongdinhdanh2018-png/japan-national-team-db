@@ -1,5 +1,5 @@
-USE ll_wmarklynn;
--- File name: Japan_National_Team Database_MASTER.sql
+USE ll_dtruong3;
+DESCRIBE USER;-- File name: Japan_National_Team Database_MASTER.sql
 -- Authors: William, Andres, Danh
 -- Desc: SQL code for the implementation of the Japan National Football Team
 
@@ -677,8 +677,6 @@ Begin
 
 END //
 
-DELIMITER ;
-
 -- Using stored procedure 'Player_Goals_Appearances' to retrieve the goals and appearances for player Daichi Kamada
 set @fname = 'Daichi';
 set @lname = 'Kamada';
@@ -713,7 +711,7 @@ FOR EACH ROW
 BEGIN
     DECLARE user_age INT;
 
-    SELECT TIMESTAMPDIFF(YEAR, birthday, NEW.comment_date)
+    SELECT YEAR(NEW.comment_date) - YEAR(birthday)
     INTO user_age
     FROM USER
     WHERE user_id = NEW.user_id;
